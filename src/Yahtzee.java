@@ -1,3 +1,13 @@
+/* IMPORTANT : Pour garder une trace de mes réponses pour chaque question,
+ * je ne modifie pas les questions précédentes pour repondre à la question actuelle,
+ * mais je recopie la question precedente et modifie pour l'adapter a la question actuelle.
+ * Ce qui crée volontairement des redondances. Par exemple les setOnAction seront tous écrasés
+ * par le dernier. Ils sont donc présent volontairement mais sont inutiles dans le code.
+ * Une fois tout le TP terminé je réaliserai peut être un réanrangement du code plus propre (sans redondance, en respectant structure java avec attribut au debut de la classe (hors de la methode start)).
+ */
+
+
+
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -6,6 +16,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+
+import java.util.Random;
 
 
 public class Yahtzee extends Application {
@@ -44,13 +56,51 @@ public class Yahtzee extends Application {
         hbox.setAlignment(Pos.CENTER);
         //fin modif question 4 pour question 5 --------------------------
         //question 5 ----------------------------------------------------
+        final Random rng = new Random();
+        int[] valeurs = new int[5];
         button.setOnAction(event -> {
+            System.out.println("C'est lancé"); //question 3
+
             for (int i = 0; i < 5; i++) {
-                int valeur = (int)(Math.random() * 6) + 1;
-                des[i].setText(String.valueOf(valeur));
+                valeurs[i] = rng.nextInt(6) + 1;
+                des[i].setText(String.valueOf(valeurs[i]));
             }
         });
         //fin question 5 --------------------------------------------
+
+        //question 6 (on le fait dans le buttonSetOnAction de la question 5, je recopie la question 5 pour faire la question 6, par soucis de garder une trace de la seul réponse pour la question 5)
+        final int[] compteurYahtzee = {0}; //obligatoirement final pour utiliser dans un lambda, ici la reference du tableau ne changera jamais donc ok (et on pourra changer/incrementer la valeur dedans) donc tout est OK)
+        Label yahtzeeLabel;
+
+        //label en haut au milieu ("Nombre de Yahtzee")
+        yahtzeeLabel = new Label("Nombre de Yahtzee : 0");
+        root.setTop(yahtzeeLabel);
+        BorderPane.setAlignment(yahtzeeLabel, Pos.CENTER);
+
+        //recopie de question 5 puis ajout des calculs de Yahtzee à chaque clic
+        button.setOnAction(event -> {
+            System.out.println("C'est lancé"); //question 3
+
+            for (int i = 0; i < 5; i++) {
+                valeurs[i] = rng.nextInt(6) + 1;
+                des[i].setText(String.valueOf(valeurs[i]));
+            }
+
+            //tester SI Yahtzee (5 valeurs identiques)
+            boolean yahtzee = true;
+            for (int i = 1; i < 5; i++) {
+                if (valeurs[i] != valeurs[0]) {
+                    yahtzee = false;
+                    break;
+                }
+            }
+            if (yahtzee) {
+                compteurYahtzee[0]++;
+                yahtzeeLabel.setText("Nombre de Yahtzee : " + compteurYahtzee[0]);
+            }
+        });
+
+        //fin question 6 ---------------------------------------------------
 
         stage.show();
     }
