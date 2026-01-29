@@ -17,6 +17,10 @@ public class Yahtzee extends Application {
         Scene scene = new Scene(root, 800, 600); //question 2
         stage.setScene(scene); //question 2
 
+        button.setOnAction(
+                event -> System.out.println("C'est lancé")
+        );//question 3
+
         stage.show();
     }
 
