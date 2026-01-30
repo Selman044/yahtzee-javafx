@@ -6,9 +6,8 @@
  * Une fois tout le TP terminé je réaliserai peut être un réanrangement du code plus propre (sans redondance, en respectant structure java avec attribut au debut de la classe (hors de la methode start)).
  */
 
-
-
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -36,6 +35,7 @@ public class Yahtzee extends Application {
                 event -> System.out.println("C'est lancé")
         );//question 3
 
+
         /*//question 4--------------------------------------
         HBox hbox = new HBox();
         for (int i = 0; i < 5; i++) {
@@ -44,6 +44,7 @@ public class Yahtzee extends Application {
         root.setCenter(hbox);
         hbox.setAlignment(Pos.CENTER);
         *///fin question 4-----------------------------------
+
 
         //modif question 4 pour question 5 -------------------------
         HBox hbox = new HBox();
@@ -68,7 +69,8 @@ public class Yahtzee extends Application {
         });
         //fin question 5 --------------------------------------------
 
-        //question 6 (on le fait dans le buttonSetOnAction de la question 5, je recopie la question 5 pour faire la question 6, par soucis de garder une trace de la seul réponse pour la question 5)
+
+        //question 6 (on le fait dans le buttonSetOnAction de la question 5, je recopie la question 5 pour faire la question 6, par soucis de garder une trace de la seule réponse pour la question 5)
         final int[] compteurYahtzee = {0}; //obligatoirement final pour utiliser dans un lambda, ici la reference du tableau ne changera jamais donc ok (et on pourra changer/incrementer la valeur dedans) donc tout est OK)
         Label yahtzeeLabel;
 
@@ -99,8 +101,19 @@ public class Yahtzee extends Application {
                 yahtzeeLabel.setText("Nombre de Yahtzee : " + compteurYahtzee[0]);
             }
         });
-
         //fin question 6 ---------------------------------------------------
+
+
+        //question 7 -------------------------------------------------------
+        Button quitterButton = new Button("Quitter");
+        HBox bottomBox = new HBox(10); //10 : espace entre les elements
+        bottomBox.getChildren().addAll(button, quitterButton); //on met nos deux boutons (lancer et quitter) dans un Hbox
+        bottomBox.setAlignment(Pos.CENTER);
+
+        root.setBottom(bottomBox); //ecrasera le root.setBottom de la question 2 (ligne 29); CELA EST VOLONTAIRE, pour garder une trace de la reponse à la question 2, sinon pour un code propre bien sur qu'il faudrait supprimer vu qu'il ne sert plus à rien
+
+        quitterButton.setOnAction(event -> Platform.exit());
+        //fin question 7 ---------------------------------------------------
 
         stage.show();
     }
