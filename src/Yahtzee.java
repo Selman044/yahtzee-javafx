@@ -23,7 +23,8 @@ public class Yahtzee extends Application {
 
     private BorderPane root;
     private Label yahtzeeLabel;
-    private final Label[] des = new Label[NB_DES];
+    private final Button[] des = new Button[NB_DES];
+    private final boolean[] bloques = new boolean[NB_DES];
     private final Image[] imagesDes = new Image[6];
 
     private Button lancerButton;
@@ -69,11 +70,21 @@ public class Yahtzee extends Application {
         hbox.setAlignment(Pos.CENTER);
 
         for (int i = 0; i < NB_DES; i++) {
-            des[i] = new Label();
+            final int index = i;
+
+            des[i] = new Button();
+            des[i].setStyle("-fx-background-color: transparent;"); // pas de bouton gris autour
+            des[i].setGraphic(creerImageView(imagesDes[0]));
 
             // Valeur initiale = 1 (image 1)
             valeurs[i] = 1;
-            des[i].setGraphic(creerImageView(imagesDes[0]));
+            bloques[i] = false;
+
+            // Q9 : clic sur le dé => bloquer/débloquer
+            des[i].setOnAction(e -> {
+                bloques[index] = !bloques[index];
+                mettreAJourStyleDe(index);
+            });
 
             hbox.getChildren().add(des[i]);
         }
@@ -102,6 +113,11 @@ public class Yahtzee extends Application {
 
     private void lancerLesDes() {
         for (int i = 0; i < NB_DES; i++) {
+
+            if (bloques[i]) { //Q9 si le dés est bloqués on ne le change pas
+                continue;
+            }
+
             valeurs[i] = rng.nextInt(6) + 1; // 1..6
 
             // Q8 : afficher l'image correspondant à la valeur
@@ -133,6 +149,16 @@ public class Yahtzee extends Application {
         iv.setPreserveRatio(true); //permet d'empecher JavaFX d'étirer l'image
         return iv;
     }
+
+    //role : montrer visuellement le blocage avec des contours
+    private void mettreAJourStyleDe(int i) {
+        if (bloques[i]) {
+            des[i].setStyle("-fx-background-color: transparent; -fx-border-color: red; -fx-border-width: 3; -fx-border-radius: 6;");
+        } else {
+            des[i].setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+        }
+    }
+
 
     public static void main(String[] args) {
         launch(args);
