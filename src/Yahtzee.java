@@ -23,6 +23,8 @@ public class Yahtzee extends Application {
 
     private BorderPane root;
     private Label yahtzeeLabel;
+
+    //Q9 : les dés deviennent des boutons + état bloqué
     private final Button[] des = new Button[NB_DES];
     private final boolean[] bloques = new boolean[NB_DES];
     private final Image[] imagesDes = new Image[6];
