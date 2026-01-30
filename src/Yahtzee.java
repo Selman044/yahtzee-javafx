@@ -1,5 +1,6 @@
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -8,6 +9,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
 import java.util.Random;
@@ -27,6 +30,7 @@ public class Yahtzee extends Application {
     //Q9 : les dés deviennent des boutons + état bloqué
     private final Button[] des = new Button[NB_DES];
     private final boolean[] bloques = new boolean[NB_DES];
+
     private final Image[] imagesDes = new Image[6];
 
     private Button lancerButton;
@@ -38,8 +42,11 @@ public class Yahtzee extends Application {
         root = new BorderPane();
         stage.setTitle("Yahtzee");
 
+        // icône (petit dé dans la barre)
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/die_faces/die_face_6.png")));
+
         // Q6 : label en haut
-        yahtzeeLabel = new Label("Nombre de Yahtzee : 0");
+        yahtzeeLabel = new Label("Nombre de Yahtzee : 0.");
         root.setTop(yahtzeeLabel);
         BorderPane.setAlignment(yahtzeeLabel, Pos.CENTER);
 
@@ -52,8 +59,11 @@ public class Yahtzee extends Application {
         // Q2/Q7 : zone du bas (boutons)
         root.setBottom(creerZoneBoutons());
 
+        //Q10 Amélioration de l'affichage
+        appliquerStyle();
+
         // Q2 : scene + affichage
-        Scene scene = new Scene(root, 800, 600);
+        Scene scene = new Scene(root, 700, 400);
         stage.setScene(scene);
         stage.show();
     }
@@ -68,24 +78,27 @@ public class Yahtzee extends Application {
     }
 
     private HBox creerZoneDes() {
-        HBox hbox = new HBox(15);
+        HBox hbox = new HBox(25);
         hbox.setAlignment(Pos.CENTER);
+        hbox.setPadding(new Insets(10, 0, 10, 0));
 
         for (int i = 0; i < NB_DES; i++) {
             final int index = i;
 
             des[i] = new Button();
-            des[i].setStyle("-fx-background-color: transparent;"); // pas de bouton gris autour
+            des[i].setPadding(Insets.EMPTY); // contour serré
+            des[i].setStyle("-fx-background-color: transparent;"); // pas de bouton gris
+
+            valeurs[i] = 1;
             des[i].setGraphic(creerImageView(imagesDes[0]));
 
-            // Valeur initiale = 1 (image 1)
-            valeurs[i] = 1;
             bloques[i] = false;
+            mettreAJourAffichageDe(index);
 
             // Q9 : clic sur le dé => bloquer/débloquer
             des[i].setOnAction(e -> {
                 bloques[index] = !bloques[index];
-                mettreAJourStyleDe(index);
+                mettreAJourAffichageDe(index);
             });
 
             hbox.getChildren().add(des[i]);
@@ -108,8 +121,9 @@ public class Yahtzee extends Application {
         // Q7 : quitter
         quitterButton.setOnAction(event -> Platform.exit());
 
-        HBox bottomBox = new HBox(10, lancerButton, quitterButton);
+        HBox bottomBox = new HBox(12, lancerButton, quitterButton);
         bottomBox.setAlignment(Pos.CENTER);
+        bottomBox.setPadding(new Insets(20, 0, 10, 0));
         return bottomBox;
     }
 
@@ -139,7 +153,7 @@ public class Yahtzee extends Application {
 
         if (yahtzee) {
             compteurYahtzee++;
-            yahtzeeLabel.setText("Nombre de Yahtzee : " + compteurYahtzee);
+            yahtzeeLabel.setText("Nombre de Yahtzee : " + compteurYahtzee + ".");
         }
     }
 
@@ -152,15 +166,43 @@ public class Yahtzee extends Application {
         return iv;
     }
 
-    //role : montrer visuellement le blocage avec des contours
-    private void mettreAJourStyleDe(int i) {
-        if (bloques[i]) {
-            des[i].setStyle("-fx-background-color: transparent; -fx-border-color: red; -fx-border-width: 3; -fx-border-radius: 6;");
-        } else {
-            des[i].setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
-        }
+    private void appliquerStyle() {
+        root.setStyle("-fx-background-color: #e6e6e6;");
+        root.setPadding(new Insets(20, 20, 20, 20));
+
+        // Gros titre comme sur l'exemple
+        yahtzeeLabel.setFont(Font.font("System", FontWeight.BOLD, 44));
+        yahtzeeLabel.setPadding(new Insets(20, 0, 10, 0));
+
+        // Boutons un peu plus lisibles
+        lancerButton.setFont(Font.font("System", FontWeight.BOLD, 14));
+        quitterButton.setFont(Font.font("System", FontWeight.BOLD, 14));
     }
 
+    private void mettreAJourAffichageDe(int i) {
+        if (bloques[i]) {
+            // contour gris, proche de l'exemple, bien collé
+            des[i].setStyle(
+                    "-fx-background-color: transparent;" +
+                            "-fx-padding: 0;" +
+                            "-fx-background-insets: 0;" +
+                            "-fx-border-insets: 0;" +
+                            "-fx-border-color: #6b6b6b;" +
+                            "-fx-border-width: 3;" +
+                            "-fx-border-radius: 10;"
+            );
+        } else {
+            des[i].setStyle(
+                    "-fx-background-color: transparent;" +
+                            "-fx-padding: 0;" +
+                            "-fx-background-insets: 0;" +
+                            "-fx-border-insets: 0;" +
+                            "-fx-border-color: transparent;" +
+                            "-fx-border-width: 3;" +
+                            "-fx-border-radius: 10;"
+            );
+        }
+    }
 
     public static void main(String[] args) {
         launch(args);
